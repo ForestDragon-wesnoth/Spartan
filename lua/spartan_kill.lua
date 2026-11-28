@@ -142,6 +142,7 @@ function wesnoth.wml_actions.spartan_kill(cfg)
 		-- wesnoth.wml_actions.redraw{}
 
 		number_killed = number_killed + 1
+		::continue::
 	end
 
 	if (cfg.x == "recall" or cfg.x == nil) and (cfg.y == "recall" or cfg.y == nil) then
