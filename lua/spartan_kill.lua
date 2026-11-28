@@ -47,8 +47,25 @@ function wesnoth.wml_actions.spartan_kill(cfg)
 				end
 			end
 		end
+
+--SPARTAN EDITED CODE HERE:
+		--store the id since a last breath event (such as companions fleeing) can remove the unit and a missing variable would throw a lua error
+		local unit_id = unit.id
 		if can_fire then
 			wesnoth.game_events.fire("last breath", death_loc, killer_loc)
+		end
+		if not unit.valid then
+			--a last breath handler removed or replaced the unit (typically companions or reaper wraiths):
+			--stop here, as the engine does when last breath removes the dying unit
+			if cfg.fire_event then
+				if recursion <= 1 then
+					kill_recursion_preventer:remove(death_loc.x, death_loc.y)
+				else
+					kill_recursion_preventer:insert(death_loc.x, death_loc.y, recursion)
+				end
+			end
+			number_killed = number_killed + 1
+			goto continue
 		end
 
 --SPARTAN EDITED CODE HERE:
